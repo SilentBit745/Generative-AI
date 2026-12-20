@@ -13,9 +13,10 @@ st.set_page_config(
 )
 
 st.title("🤖 Generative AI Studio")
-st.write("Your simple AI writing and learning assistant.")
+st.write("Your AI writing and learning assistant.")
 
 API_KEY = os.getenv("GEMINI_API_KEY")
+
 
 def check_text(text):
     if not text.strip():
@@ -23,6 +24,7 @@ def check_text(text):
 
     if len(text) > 20000:
         raise ValueError("Text is too long. Maximum 20,000 characters.")
+
 
 def build_summary_prompt(text, length):
     return f"""
@@ -34,6 +36,7 @@ def build_summary_prompt(text, length):
     Text:
     {text}
     """
+
 
 def generate_ai(prompt, temperature=0.5):
     if not API_KEY:
@@ -65,32 +68,40 @@ page = st.sidebar.selectbox(
         "Code Explainer",
         "Problem Solver",
         "Prompt Library"
-    ]
+    ],
+    key="main_navigation"
 )
 
+
+# HOME
 if page == "Home":
     st.header("Welcome!")
     st.write("Choose an AI tool from the sidebar.")
 
     st.subheader("Available Features")
-
     st.write("1. Summarize long text.")
     st.write("2. Write emails and blogs.")
     st.write("3. Explain Python code.")
     st.write("4. Solve simple problems.")
     st.write("5. Explore useful prompts.")
 
+
+# TEXT SUMMARIZER
 elif page == "Text Summarizer":
     st.header("📝 AI Text Summarizer")
 
-    text = st.text_area("Enter your text")
+    text = st.text_area(
+        "Enter your text",
+        key="summarizer_input"
+    )
 
     length = st.selectbox(
         "Summary length",
-        ["50", "100", "150", "200"]
+        ["50", "100", "150", "200"],
+        key="summary_length"
     )
 
-    if st.button("Summarize"):
+    if st.button("Summarize", key="summarize_button"):
         try:
             check_text(text)
 
@@ -103,30 +114,58 @@ elif page == "Text Summarizer":
         except Exception as e:
             st.error(str(e))
 
+
+# WRITING ASSISTANT
 elif page == "Writing Assistant":
     st.header("✍️ AI Writing Assistant")
 
     task = st.selectbox(
         "Choose your task",
-        ["Write an Email", "Write a Blog", "Social Media Post"]
+        [
+            "Write an Email",
+            "Write a Blog",
+            "Social Media Post",
+            "Explain Code"
+        ],
+        key="writing_task"
     )
 
-    topic = st.text_area("Enter your topic or instructions")
+    topic = st.text_area(
+        "Enter your topic, instructions, or code",
+        key="writing_input"
+    )
 
     temperature = st.slider(
         "Creativity",
-        0.0, 1.0, 0.5
+        0.0,
+        1.0,
+        0.5,
+        key="writing_assistant_temperature"
     )
 
-    if st.button("Generate"):
+    if st.button("Generate", key="writing_assistant_generate"):
         try:
             check_text(topic)
 
-            prompt = f"""
-            Task: {task}
-            Instructions: {topic}
-            Write clearly and correctly.
-            """
+            if task == "Explain Code":
+                prompt = f"""
+                Explain this code in very simple words.
+                Explain it line by line.
+                Show the expected output.
+                Give one simple example.
+
+                Code:
+                {topic}
+                """
+
+            else:
+                prompt = f"""
+                Task: {task}
+                Instructions: {topic}
+
+                Write clearly and correctly.
+                Use proper formatting.
+                """
 
             result = generate_ai(prompt, temperature)
 
@@ -136,12 +175,17 @@ elif page == "Writing Assistant":
         except Exception as e:
             st.error(str(e))
 
+
+# CODE EXPLAINER
 elif page == "Code Explainer":
     st.header("💻 Code Explainer")
 
-    code = st.text_area("Paste your Python code")
+    code = st.text_area(
+        "Paste your Python code",
+        key="code_explainer_input"
+    )
 
-    if st.button("Explain Code"):
+    if st.button("Explain Code", key="code_explainer_button"):
         try:
             check_text(code)
 
@@ -162,12 +206,17 @@ elif page == "Code Explainer":
         except Exception as e:
             st.error(str(e))
 
+
+# PROBLEM SOLVER
 elif page == "Problem Solver":
     st.header("🧠 AI Problem Solver")
 
-    question = st.text_area("Enter your question")
+    question = st.text_area(
+        "Enter your question",
+        key="problem_input"
+    )
 
-    if st.button("Solve"):
+    if st.button("Solve", key="problem_solver_button"):
         try:
             check_text(question)
 
@@ -189,32 +238,20 @@ elif page == "Problem Solver":
         except Exception as e:
             st.error(str(e))
 
+
+# PROMPT LIBRARY
 elif page == "Prompt Library":
     st.header("📚 Prompt Library")
 
     st.write("Useful prompts for different tasks.")
 
-    st.code(
+    prompts = [
         "Summarize this text in 100 simple words.",
-        language="text"
-    )
-
-    st.code(
         "Explain this Python code line by line.",
-        language="text"
-    )
-
-    st.code(
         "Write a professional email about the given topic.",
-        language="text"
-    )
-
-    st.code(
         "Extract the names, dates and places from this text.",
-        language="text"
-    )
+        "Classify this feedback as positive, negative or neutral."
+    ]
 
-    st.code(
-        "Classify this feedback as positive, negative or neutral.",
-        language="text"
-    )
+    for prompt in prompts:
+        st.code(prompt, language="text")
