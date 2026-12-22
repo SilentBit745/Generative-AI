@@ -22,7 +22,7 @@ A collection of practical Generative AI projects, experiments, and tools using P
 Compares three tokenization methods:
 - BPE (GPT-2)
 - WordPiece (BERT)
-- SentencePiece (XLM-RoBERTa)
+- SentencePiece (XLM RoBERTa)
 
 ### 4. Prompt Engineering
 - 20 optimized prompts
@@ -34,7 +34,7 @@ Compares three tokenization methods:
   - Career Guide
 
 ### 5. AI Reasoning Demo
-Demonstrates step-by-step problem solving using Gemini AI.
+Demonstrates step by step problem solving using Gemini AI.
 
 ### 6. Unit Testing
 Includes tests for the text summarizer using Python's `unittest` framework.
