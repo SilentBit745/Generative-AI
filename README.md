@@ -20,7 +20,7 @@ A collection of practical Generative AI projects, experiments, and tools using P
 
 ### 3. Tokenizer Comparison
 Compares three tokenization methods:
-- BPE (GPT-2)
+- BPE (GPT 2)
 - WordPiece (BERT)
 - SentencePiece (XLM RoBERTa)
 
