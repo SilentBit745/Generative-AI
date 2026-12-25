@@ -2,6 +2,28 @@
 
 A collection of practical Generative AI projects, experiments, and tools using Python and Large Language Models (LLMs).
 
+## How It Works
+
+Generative AI uses trained AI models to understand user input and generate new content.
+
+This project uses the Google Gemini API to perform AI tasks.
+
+1. The user enters text or a question.
+2. The application creates a prompt based on the selected task.
+3. The prompt is sent to the Gemini AI model.
+4. Gemini processes the input and generates a response.
+5. The application displays the result to the user.
+
+### Main Components
+
+- **Text Summarizer:** Makes long text shorter.
+- **Writing Assistant:** Creates emails, blogs, and social media posts.
+- **Code Explainer:** Explains code in simple words.
+- **Problem Solver:** Helps solve problems.
+- **Tokenizer Comparison:** Shows how different tokenizers split text into smaller pieces.
+- **Prompt Library:** Stores useful prompts and AI personas.
+- **Reasoning Demo:** Shows clear solution steps for a problem.
+
 ## Features
 
 ### 1. Generative AI Studio
