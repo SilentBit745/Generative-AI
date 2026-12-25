@@ -25,7 +25,6 @@ Here is what each file and folder does:
 | `.env` | Stores the Gemini API key privately. |
 | `.gitignore` | Stops private and unnecessary files from going to GitHub. |
 | `README.md` | Explains the project and how to use it. |
-| `LICENSE` | Explains how others can use the project. |
 
 ### Folders
 
