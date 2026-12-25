@@ -14,6 +14,35 @@ This project uses the Google Gemini API to perform AI tasks.
 4. Gemini processes the input and generates a response.
 5. The application displays the result to the user.
 
+## Project Structure
+
+Here is what each file and folder does:
+
+| File / Folder | Purpose |
+|---|---|
+| `app.py` | Runs the main AI application. |
+| `requirements.txt` | Contains the Python libraries needed to run the project. |
+| `.env` | Stores the Gemini API key privately. |
+| `.gitignore` | Stops private and unnecessary files from going to GitHub. |
+| `README.md` | Explains the project and how to use it. |
+| `LICENSE` | Explains how others can use the project. |
+
+### Folders
+
+| Folder / File | Purpose |
+|---|---|
+| `prompts/` | Stores AI prompts and persona instructions. |
+| `prompts/prompts.md` | Contains 20 optimized AI prompts. |
+| `prompts/personas.md` | Contains system prompts for 5 AI personas. |
+| `tokenizer/` | Contains tokenizer comparison code. |
+| `tokenizer/comparison.py` | Compares BPE, WordPiece, and SentencePiece. |
+| `experiments/` | Stores AI experiments. |
+| `experiments/reasoning_demo.py` | Demonstrates step-by-step problem solving with Gemini. |
+| `tests/` | Stores testing code. |
+| `tests/test_summarizer.py` | Tests the text summarizer functions. |
+
+**Note:** The `.env` file stays on your computer and should never be uploaded to GitHub.
+
 ### Main Components
 
 - **Text Summarizer:** Makes long text shorter.
